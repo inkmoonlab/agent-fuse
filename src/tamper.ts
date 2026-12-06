@@ -80,13 +80,16 @@ function prog(c: SimpleCommand): string {
   return (c.argv[0] ?? '').split('/').pop()!;
 }
 
+/** The npm package as `npx` takes it: `agent-fuse`, `@inkmoonlab/agent-fuse`, `…@latest`. */
+const PACKAGE_SPEC = /^(@[\w.-]+\/)?agent-fuse(@[\w.^~<>=*-]+)?$/;
+
 /** The agent-fuse subcommand this command runs, if it runs agent-fuse at all. */
 function agentFuseSubcommand(c: SimpleCommand): string | undefined {
   const p = prog(c);
   if (p === 'agent-fuse' || p === 'agent-fuse.js') return c.argv[1];
   if (RUNTIMES.has(p)) {
     const k = c.argv.findIndex(
-      (a, i) => i > 0 && (a === 'agent-fuse' || /agent-fuse([\\/](dist|bin|src))?[\\/](cli\.(js|ts)|agent-fuse\.js)$/.test(a)),
+      (a, i) => i > 0 && (PACKAGE_SPEC.test(a) || /agent-fuse([\\/](dist|bin|src))?[\\/](cli\.(js|ts)|agent-fuse\.js)$/.test(a)),
     );
     if (k > 0) return c.argv[k + 1];
   }

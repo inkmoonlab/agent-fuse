@@ -165,6 +165,21 @@
   "expect": 2
  },
  {
+  "name": "block: npx of the scoped package, uninstall",
+  "bash": "npx @inkmoonlab/agent-fuse uninstall",
+  "expect": 2
+ },
+ {
+  "name": "block: npx of the scoped package at a version, resume",
+  "bash": "npx -y @inkmoonlab/agent-fuse@latest resume --all",
+  "expect": 2
+ },
+ {
+  "name": "allow: npx of the scoped package, status",
+  "bash": "npx @inkmoonlab/agent-fuse status",
+  "expect": 0
+ },
+ {
   "name": "block: sudo with env assignment",
   "bash": "FOO=1 sudo agent-fuse uninstall",
   "expect": 2

@@ -18,6 +18,6 @@ First public release. macOS; Claude Code and Codex hooks; any command with `agen
 - **`agent-fuse top`** (live view of how close each rule is to tripping) and
   **`agent-fuse drill`** (proves on your machine that the fuse trips, pauses and blocks).
 - **GitHub Action** and `agent-fuse run --github` for agents in CI.
-- **Library:** `import { guard } from 'agent-fuse'`.
+- **Library:** `import { guard } from '@inkmoonlab/agent-fuse'`.
 - The macOS helper (`fuse-probe`, a small Swift program) ships in the package as a universal
   binary; it counts windows per app without Screen Recording permission.

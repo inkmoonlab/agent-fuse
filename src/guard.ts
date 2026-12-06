@@ -1,7 +1,7 @@
 // The library API: put a fuse around a process tree from your own Node code, for agent
 // frameworks, test harnesses and CI scripts that start agents themselves.
 //
-//   import { guard } from 'agent-fuse';
+//   import { guard } from '@inkmoonlab/agent-fuse';
 //   const fuse = await guard({ pid: agent.pid, onTrip: t => console.warn(t.message) });
 //   ...
 //   await fuse.stop();

@@ -1,7 +1,7 @@
 # agent-fuse
 
 [![ci](https://github.com/inkmoonlab/agent-fuse/actions/workflows/ci.yml/badge.svg)](https://github.com/inkmoonlab/agent-fuse/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/agent-fuse)](https://www.npmjs.com/package/agent-fuse)
+[![npm](https://img.shields.io/npm/v/@inkmoonlab/agent-fuse)](https://www.npmjs.com/package/@inkmoonlab/agent-fuse)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 English · [繁體中文](README.zh-TW.md)
@@ -81,7 +81,7 @@ workarounds, not a determined attacker: a script written to disk and run later i
 Needs macOS 13 or newer and Node.js 22 or newer.
 
 ```bash
-npm install -g agent-fuse
+npm install -g @inkmoonlab/agent-fuse
 agent-fuse install        # adds the hook to Claude Code and Codex (backs up your settings first)
 agent-fuse doctor         # shows what agent-fuse can see on this machine
 ```
@@ -141,7 +141,7 @@ command line: `agent-fuse run --on-trip kill --fail-on-trip -- <command>`.
 For agent frameworks and test harnesses that start agents themselves:
 
 ```ts
-import { guard } from 'agent-fuse';
+import { guard } from '@inkmoonlab/agent-fuse';
 
 const agent = spawn('codex', ['exec', task]);
 const fuse = await guard({
