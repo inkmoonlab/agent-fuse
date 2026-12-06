@@ -122,7 +122,7 @@ Agents increasingly run unattended in CI. Put the fuse around them; a trip kills
 fails the step with an annotation and writes the incident report to the job summary.
 
 ```yaml
-- uses: actions/setup-node@v4
+- uses: actions/setup-node@v7
   with: { node-version: 24 }
 - uses: inkmoonlab/agent-fuse@v0
   with:
@@ -162,12 +162,12 @@ pauses your children, never your process itself.
 
 | | macOS | Linux | Windows |
 |---|---|---|---|
-| processes, CPU, disk, file events | ✅ | 🚧 ([help wanted](CONTRIBUTING.md)) | — |
+| processes, CPU, disk, file events | ✅ | 🚧 processes work (CI self-test on Ubuntu); file events untested ([help wanted](CONTRIBUTING.md)) | — |
 | window counting | ✅ (no Screen Recording permission needed) | — | — |
 | Claude Code hooks | ✅ | untested | — |
 | Codex hooks | 🚧 installed; not yet checked against a live Codex session | untested | — |
-| `run`, library | ✅ | untested | — |
-| GitHub Action | tested locally; not yet run on GitHub | not yet run (a self-test workflow will run it once the repository is on GitHub) | — |
+| `run`, library | ✅ | `run` ✅ (CI self-test); library untested | — |
+| GitHub Action | ✅ (self-test on every push) | ✅ (self-test on ubuntu-latest) | — |
 | Gemini CLI / Grok Build hooks | 🚧 good first issue | 🚧 | — |
 
 On macOS a tiny read-only helper (`fuse-probe`, a small Swift program in `native/darwin`) counts

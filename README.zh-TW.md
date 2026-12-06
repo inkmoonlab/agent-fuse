@@ -108,7 +108,7 @@ agent-fuse uninstall         把 hook 移除
 同時把事件報告寫進 job summary。
 
 ```yaml
-- uses: actions/setup-node@v4
+- uses: actions/setup-node@v7
   with: { node-version: 24 }
 - uses: inkmoonlab/agent-fuse@v0
   with:
@@ -146,12 +146,12 @@ await fuse.stop();                      // 還在暫停的會先繼續
 
 | | macOS | Linux | Windows |
 |---|---|---|---|
-| 行程、CPU、硬碟、檔案事件 | ✅ | 🚧（[歡迎幫忙](CONTRIBUTING.md)） | — |
+| 行程、CPU、硬碟、檔案事件 | ✅ | 🚧 行程偵測可用（CI 在 Ubuntu 上自我測試過）；檔案事件未測試（[歡迎幫忙](CONTRIBUTING.md)） | — |
 | 視窗計數 | ✅（不需要螢幕錄製權限） | — | — |
 | Claude Code hook | ✅ | 未測試 | — |
 | Codex hook | 🚧 已安裝；還沒用真的 Codex 工作階段確認 | 未測試 | — |
-| `run`、函式庫 | ✅ | 未測試 | — |
-| GitHub Action | 本機測試過；還沒在 GitHub 上跑過 | 還沒跑過（repo 上了 GitHub 後會有自我測試的 workflow 跑它） | — |
+| `run`、函式庫 | ✅ | `run` ✅（CI 自我測試）；函式庫未測試 | — |
+| GitHub Action | ✅（每次推送都會自我測試） | ✅（在 ubuntu-latest 上自我測試） | — |
 | Gemini CLI／Grok Build hook | 🚧 good first issue | 🚧 | — |
 
 在 macOS 上，一個很小的唯讀輔助程式（`fuse-probe`，`native/darwin` 裡的一支 Swift 小程式）負責計算各 app
