@@ -1,0 +1,27 @@
+name: New rule idea
+description: A side effect agents cause on a machine that agent-fuse should catch.
+labels: [rules, enhancement]
+body:
+  - type: textarea
+    id: incident
+    attributes:
+      label: The incident
+      description: What an agent did to a machine (yours or one you saw reported). Real cases help most.
+    validations:
+      required: true
+  - type: textarea
+    id: signal
+    attributes:
+      label: How it could be detected
+      description: What is measurable while it happens (process counts, files, windows, disk, network…) and roughly what threshold separates it from normal work.
+  - type: textarea
+    id: normal
+    attributes:
+      label: Normal work that looks similar
+      description: What legitimate work could trip the same rule, so it can stay quiet for that.
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Contributing
+      options:
+        - label: I would like to write this rule myself (see CONTRIBUTING.md and docs/RULES.md)

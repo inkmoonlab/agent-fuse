@@ -1,0 +1,46 @@
+name: action self-test
+# Uses this repository's action (uses: ./) the way a workflow would, on Linux and macOS:
+# a quiet command must pass, and a process explosion must be stopped and reported.
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  action:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: A quiet command passes
+        id: quiet
+        uses: ./
+        with:
+          run: echo "nothing to see"
+      - name: A process explosion is stopped
+        id: boom
+        uses: ./
+        continue-on-error: true
+        with:
+          run: i=0; while [ $i -lt 30 ]; do sleep 30 & i=$((i+1)); done; wait
+          rules: process-explosion
+          config: .github/agent-fuse-selftest.yaml
+      - name: Check the outputs
+        shell: bash
+        env:
+          QUIET_TRIPPED: ${{ steps.quiet.outputs.tripped }}
+          BOOM_TRIPPED: ${{ steps.boom.outputs.tripped }}
+          BOOM_RULE: ${{ steps.boom.outputs.rule }}
+          BOOM_OUTCOME: ${{ steps.boom.outcome }}
+        run: |
+          set -eux
+          test "$QUIET_TRIPPED" = false
+          test "$BOOM_TRIPPED" = true
+          test "$BOOM_RULE" = process-explosion
+          test "$BOOM_OUTCOME" = failure

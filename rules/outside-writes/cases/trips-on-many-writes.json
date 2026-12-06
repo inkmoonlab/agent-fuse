@@ -1,0 +1,23 @@
+{
+  "name": "350 files changed outside the project in 30 seconds",
+  "timeline": [
+    {
+      "t": "10s",
+      "event": {
+        "metric": "fs.outside_write",
+        "n": 200
+      }
+    },
+    {
+      "t": "30s",
+      "event": {
+        "metric": "fs.outside_write",
+        "n": 150
+      }
+    }
+  ],
+  "expect": {
+    "trip": true,
+    "by": "30s"
+  }
+}

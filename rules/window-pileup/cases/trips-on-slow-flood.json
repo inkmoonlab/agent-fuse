@@ -1,0 +1,81 @@
+{
+  "name": "One Finder window every 7 seconds for 8 minutes",
+  "timeline": [
+    {
+      "t": "0m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 1
+      }
+    },
+    {
+      "t": "1m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 10
+      }
+    },
+    {
+      "t": "2m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 19
+      }
+    },
+    {
+      "t": "3m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 28
+      }
+    },
+    {
+      "t": "4m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 37
+      }
+    },
+    {
+      "t": "5m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 46
+      }
+    },
+    {
+      "t": "6m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 55
+      }
+    },
+    {
+      "t": "7m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 64
+      }
+    },
+    {
+      "t": "8m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 73
+      }
+    }
+  ],
+  "expect": {
+    "trip": true,
+    "by": "8m"
+  }
+}

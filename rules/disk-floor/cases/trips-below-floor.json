@@ -1,0 +1,26 @@
+{
+  "name": "Free space drops to 1.5 GB",
+  "timeline": [
+    {
+      "t": "0s",
+      "gauge": {
+        "metric": "disk.free",
+        "value": "20GB"
+      }
+    },
+    {
+      "t": "5s",
+      "gauge": {
+        "metric": "disk.free",
+        "value": "1.5GB"
+      }
+    }
+  ],
+  "expect": {
+    "trip": true,
+    "by": "5s",
+    "sessions": [
+      "s1"
+    ]
+  }
+}

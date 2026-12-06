@@ -1,0 +1,15 @@
+[
+  { "name": "claude session start", "agent": "claude", "payload": { "session_id": "s1", "hook_event_name": "SessionStart", "cwd": "/tmp", "source": "startup" }, "expect": 0 },
+  { "name": "claude ordinary Bash call", "agent": "claude", "payload": { "session_id": "s1", "hook_event_name": "PreToolUse", "cwd": "/tmp", "tool_name": "Bash", "tool_input": { "command": "ls -la && npm test" } }, "expect": 0 },
+  { "name": "claude Read call", "agent": "claude", "payload": { "session_id": "s1", "hook_event_name": "PreToolUse", "cwd": "/tmp", "tool_name": "Read", "tool_input": { "file_path": "/tmp/a.txt" } }, "expect": 0 },
+  { "name": "claude tripped session: tool call blocked", "agent": "claude", "tripped": true, "payload": { "session_id": "s1", "hook_event_name": "PreToolUse", "cwd": "/tmp", "tool_name": "Bash", "tool_input": { "command": "echo hi" } }, "expect": 2 },
+  { "name": "claude tripped session: session start is not blocked", "agent": "claude", "tripped": true, "payload": { "session_id": "s1", "hook_event_name": "SessionStart", "cwd": "/tmp" }, "expect": 0 },
+  { "name": "codex ordinary call (command as array)", "agent": "codex", "payload": { "session_id": "c1", "hook_event_name": "PreToolUse", "cwd": "/tmp", "tool_name": "Bash", "tool_input": { "command": ["bash", "-lc", "ls"] } }, "expect": 0 },
+  { "name": "codex tripped session", "agent": "codex", "tripped": true, "payload": { "session_id": "c1", "hook_event_name": "PreToolUse", "cwd": "/tmp", "tool_name": "Bash", "tool_input": { "command": "ls" } }, "expect": 2 },
+  { "name": "garbage: not JSON", "agent": "claude", "payload": "not json at all", "expect": 0 },
+  { "name": "garbage: empty input", "agent": "claude", "payload": "", "expect": 0 },
+  { "name": "garbage: empty object", "agent": "claude", "payload": {}, "expect": 0 },
+  { "name": "garbage: wrong types", "agent": "claude", "payload": { "session_id": 5, "hook_event_name": ["x"], "tool_input": "y" }, "expect": 0 },
+  { "name": "garbage: tool_input not an object", "agent": "claude", "payload": { "session_id": "s1", "hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": null }, "expect": 0 },
+  { "name": "unknown agent", "agent": "gemini", "payload": { "session_id": "g1", "hook_event_name": "BeforeTool" }, "expect": 0 }
+]

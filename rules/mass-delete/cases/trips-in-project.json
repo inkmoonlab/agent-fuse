@@ -1,0 +1,23 @@
+{
+  "name": "600 files deleted in the agent folder",
+  "sessions": [
+    "s1",
+    "s2"
+  ],
+  "timeline": [
+    {
+      "t": "3s",
+      "event": {
+        "metric": "fs.deleted",
+        "scope": "s1",
+        "n": 600
+      }
+    }
+  ],
+  "expect": {
+    "trip": true,
+    "sessions": [
+      "s1"
+    ]
+  }
+}

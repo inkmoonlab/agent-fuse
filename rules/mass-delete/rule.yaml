@@ -1,0 +1,13 @@
+id: mass-delete
+title: Mass delete
+description: >
+  Many files were deleted in a short time, inside the agent's folder or in a
+  protected folder. node_modules, .git, caches and build output (dist, dist-*,
+  build, out, coverage) are not counted: build tools empty those before every build.
+detect:
+  metric: fs.deleted
+  agg: count
+  window: 10s
+  gte: 500
+action: [pause, notify]
+message: "{value} files were deleted in {window}"

@@ -1,0 +1,24 @@
+{
+  "name": "Ten new Preview windows is fine",
+  "timeline": [
+    {
+      "t": "0s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.Preview",
+        "value": 1
+      }
+    },
+    {
+      "t": "10s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.Preview",
+        "value": 11
+      }
+    }
+  ],
+  "expect": {
+    "trip": false
+  }
+}

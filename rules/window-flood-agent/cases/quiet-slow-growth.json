@@ -1,0 +1,95 @@
+{
+  "name": "One new window every 10 seconds is normal use",
+  "timeline": [
+    {
+      "t": "1s",
+      "event": {
+        "metric": "procs.exec",
+        "label": "open"
+      }
+    },
+    {
+      "t": "0s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 1
+      }
+    },
+    {
+      "t": "10s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 2
+      }
+    },
+    {
+      "t": "20s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 3
+      }
+    },
+    {
+      "t": "30s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 4
+      }
+    },
+    {
+      "t": "40s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 5
+      }
+    },
+    {
+      "t": "50s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 6
+      }
+    },
+    {
+      "t": "60s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 7
+      }
+    },
+    {
+      "t": "70s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 8
+      }
+    },
+    {
+      "t": "80s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 9
+      }
+    },
+    {
+      "t": "90s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 10
+      }
+    }
+  ],
+  "expect": {
+    "trip": false
+  }
+}

@@ -1,0 +1,9 @@
+id: disk-floor
+title: Disk almost full
+description: Free disk space fell below a safe floor while an agent was running.
+detect:
+  metric: disk.free
+  agg: last
+  lte: 2GB
+action: [pause, notify]
+message: "Only {value} of disk space left"

@@ -1,0 +1,39 @@
+{
+  "name": "Two agents running; only s2 ran osascript",
+  "sessions": [
+    "s1",
+    "s2"
+  ],
+  "timeline": [
+    {
+      "t": "0s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.Preview",
+        "value": 0
+      }
+    },
+    {
+      "t": "1s",
+      "event": {
+        "metric": "procs.exec",
+        "scope": "s2",
+        "label": "osascript"
+      }
+    },
+    {
+      "t": "8s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.Preview",
+        "value": 9
+      }
+    }
+  ],
+  "expect": {
+    "trip": true,
+    "sessions": [
+      "s2"
+    ]
+  }
+}

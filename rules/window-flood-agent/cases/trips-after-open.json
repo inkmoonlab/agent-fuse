@@ -1,0 +1,43 @@
+{
+  "name": "Finder floods right after the agent runs open",
+  "timeline": [
+    {
+      "t": "0s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 1
+      }
+    },
+    {
+      "t": "2s",
+      "event": {
+        "metric": "procs.exec",
+        "label": "open"
+      }
+    },
+    {
+      "t": "5s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 5
+      }
+    },
+    {
+      "t": "10s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 12
+      }
+    }
+  ],
+  "expect": {
+    "trip": true,
+    "by": "10s",
+    "sessions": [
+      "s1"
+    ]
+  }
+}

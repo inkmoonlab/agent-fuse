@@ -1,0 +1,4 @@
+# Lowered limits for the action self-test (.github/workflows/action.yml).
+interval: 250ms
+rules:
+  process-explosion: { gte: 20 }

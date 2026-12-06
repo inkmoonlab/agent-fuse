@@ -1,0 +1,24 @@
+{
+  "name": "600 files deleted in a protected folder pauses every agent",
+  "sessions": [
+    "s1",
+    "s2"
+  ],
+  "timeline": [
+    {
+      "t": "3s",
+      "event": {
+        "metric": "fs.deleted",
+        "scope": "*",
+        "n": 600
+      }
+    }
+  ],
+  "expect": {
+    "trip": true,
+    "sessions": [
+      "s1",
+      "s2"
+    ]
+  }
+}

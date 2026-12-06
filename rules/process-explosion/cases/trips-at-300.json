@@ -1,0 +1,26 @@
+{
+  "name": "300 live child processes",
+  "timeline": [
+    {
+      "t": "0s",
+      "gauge": {
+        "metric": "procs.descendants",
+        "value": 20
+      }
+    },
+    {
+      "t": "5s",
+      "gauge": {
+        "metric": "procs.descendants",
+        "value": 300
+      }
+    }
+  ],
+  "expect": {
+    "trip": true,
+    "by": "5s",
+    "sessions": [
+      "s1"
+    ]
+  }
+}

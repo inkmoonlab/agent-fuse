@@ -1,0 +1,23 @@
+{
+  "name": "320 processes started in 5 seconds",
+  "timeline": [
+    {
+      "t": "1s",
+      "event": {
+        "metric": "procs.spawned",
+        "n": 160
+      }
+    },
+    {
+      "t": "5s",
+      "event": {
+        "metric": "procs.spawned",
+        "n": 160
+      }
+    }
+  ],
+  "expect": {
+    "trip": true,
+    "by": "5s"
+  }
+}

@@ -1,0 +1,25 @@
+id: window-flood-agent
+title: Window flood started by an agent
+description: >
+  An app suddenly gains many windows while one of the agent's own processes
+  ran `open` or `osascript`. This is how a background script once opened
+  329 Finder windows and froze a Mac.
+detect:
+  # Apps are matched by bundle id (stable in every language).
+  metric: windows.count
+  agg: rise
+  window: 20s
+  gte: 8
+  exclude_app:
+    - Window Server
+    - com.apple.dock
+    - com.apple.controlcenter
+    - com.apple.notificationcenterui
+    - com.apple.Spotlight
+    - com.apple.screencaptureui
+    - com.apple.loginwindow
+    - com.apple.TextInputUI.xpc.CursorUIViewService
+when:
+  descendant_exec: [open, osascript]
+action: [pause, notify]
+message: "{app} opened {value} windows in {window} after the agent ran open/osascript"

@@ -1,0 +1,80 @@
+{
+  "name": "System text-input helper windows are ignored",
+  "timeline": [
+    {
+      "t": "0m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.TextInputUI.xpc.CursorUIViewService",
+        "value": 0
+      }
+    },
+    {
+      "t": "1m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.TextInputUI.xpc.CursorUIViewService",
+        "value": 20
+      }
+    },
+    {
+      "t": "2m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.TextInputUI.xpc.CursorUIViewService",
+        "value": 40
+      }
+    },
+    {
+      "t": "3m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.TextInputUI.xpc.CursorUIViewService",
+        "value": 60
+      }
+    },
+    {
+      "t": "4m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.TextInputUI.xpc.CursorUIViewService",
+        "value": 80
+      }
+    },
+    {
+      "t": "5m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.TextInputUI.xpc.CursorUIViewService",
+        "value": 100
+      }
+    },
+    {
+      "t": "6m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.TextInputUI.xpc.CursorUIViewService",
+        "value": 120
+      }
+    },
+    {
+      "t": "7m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.TextInputUI.xpc.CursorUIViewService",
+        "value": 140
+      }
+    },
+    {
+      "t": "8m",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.TextInputUI.xpc.CursorUIViewService",
+        "value": 160
+      }
+    }
+  ],
+  "expect": {
+    "trip": false
+  }
+}

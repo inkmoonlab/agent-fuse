@@ -1,0 +1,15 @@
+{
+  "name": "100 files changed outside the project",
+  "timeline": [
+    {
+      "t": "10s",
+      "event": {
+        "metric": "fs.outside_write",
+        "n": 100
+      }
+    }
+  ],
+  "expect": {
+    "trip": false
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "400% CPU for three minutes",
+  "timeline": [
+    {
+      "t": "0s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 400
+      }
+    },
+    {
+      "t": "30s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 400
+      }
+    },
+    {
+      "t": "60s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 400
+      }
+    },
+    {
+      "t": "90s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 400
+      }
+    },
+    {
+      "t": "120s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 400
+      }
+    },
+    {
+      "t": "150s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 400
+      }
+    },
+    {
+      "t": "180s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 400
+      }
+    }
+  ],
+  "evaluate_until": "4m",
+  "expect": {
+    "trip": false
+  }
+}

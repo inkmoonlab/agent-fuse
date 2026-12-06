@@ -1,0 +1,12 @@
+id: spawn-storm
+title: Spawn storm
+description: >
+  The agent started processes far faster than a normal build does,
+  which usually means a loop that keeps launching programs.
+detect:
+  metric: procs.spawned
+  agg: count
+  window: 10s
+  gte: 300
+action: [pause, notify]
+message: "The agent started {value} processes in {window}"

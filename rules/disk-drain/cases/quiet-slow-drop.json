@@ -1,0 +1,50 @@
+{
+  "name": "15 GB over five minutes",
+  "timeline": [
+    {
+      "t": "0s",
+      "gauge": {
+        "metric": "disk.free",
+        "value": "100GB"
+      }
+    },
+    {
+      "t": "60s",
+      "gauge": {
+        "metric": "disk.free",
+        "value": "97GB"
+      }
+    },
+    {
+      "t": "120s",
+      "gauge": {
+        "metric": "disk.free",
+        "value": "94GB"
+      }
+    },
+    {
+      "t": "180s",
+      "gauge": {
+        "metric": "disk.free",
+        "value": "91GB"
+      }
+    },
+    {
+      "t": "240s",
+      "gauge": {
+        "metric": "disk.free",
+        "value": "88GB"
+      }
+    },
+    {
+      "t": "300s",
+      "gauge": {
+        "metric": "disk.free",
+        "value": "85GB"
+      }
+    }
+  ],
+  "expect": {
+    "trip": false
+  }
+}

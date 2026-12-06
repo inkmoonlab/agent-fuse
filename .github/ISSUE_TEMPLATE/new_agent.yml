@@ -1,0 +1,28 @@
+name: Support another agent
+description: Hook support for an agent other than Claude Code and Codex.
+labels: [adapter, enhancement]
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: Agent
+      placeholder: Gemini CLI
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Hook documentation
+      description: A link to the agent's documentation for hooks or tool-call callbacks.
+  - type: textarea
+    id: payload
+    attributes:
+      label: A recorded hook payload
+      description: What the agent sends to a hook before a tool call (remove anything private). This is what the adapter's tests are built on.
+      render: json
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Contributing
+      options:
+        - label: I would like to write the adapter myself (see CONTRIBUTING.md)

@@ -1,0 +1,16 @@
+{
+  "name": "Low space but no agent running",
+  "sessions": [],
+  "timeline": [
+    {
+      "t": "0s",
+      "gauge": {
+        "metric": "disk.free",
+        "value": "1GB"
+      }
+    }
+  ],
+  "expect": {
+    "trip": false
+  }
+}

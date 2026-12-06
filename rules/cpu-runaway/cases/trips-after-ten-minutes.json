@@ -1,0 +1,170 @@
+{
+  "name": "350% CPU for 11 minutes",
+  "timeline": [
+    {
+      "t": "0s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "30s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "60s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "90s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "120s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "150s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "180s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "210s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "240s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "270s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "300s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "330s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "360s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "390s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "420s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "450s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "480s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "510s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "540s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "570s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "600s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "630s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    },
+    {
+      "t": "660s",
+      "gauge": {
+        "metric": "procs.cpu",
+        "value": 350
+      }
+    }
+  ],
+  "expect": {
+    "trip": true,
+    "by": "11m"
+  }
+}

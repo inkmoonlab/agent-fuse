@@ -1,0 +1,25 @@
+{
+  "name": "Nobody is running an agent",
+  "sessions": [],
+  "timeline": [
+    {
+      "t": "0s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 2
+      }
+    },
+    {
+      "t": "20s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 40
+      }
+    }
+  ],
+  "expect": {
+    "trip": false
+  }
+}

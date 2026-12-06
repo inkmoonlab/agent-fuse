@@ -1,0 +1,24 @@
+{
+  "name": "System UI windows are ignored",
+  "timeline": [
+    {
+      "t": "0s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.dock",
+        "value": 1
+      }
+    },
+    {
+      "t": "10s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.dock",
+        "value": 60
+      }
+    }
+  ],
+  "expect": {
+    "trip": false
+  }
+}

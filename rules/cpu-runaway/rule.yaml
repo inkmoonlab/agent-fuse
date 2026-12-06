@@ -1,0 +1,12 @@
+id: cpu-runaway
+title: CPU runaway
+description: >
+  The agent's processes kept several cores busy for a long time.
+  Only a notification by default, because long builds do this too.
+detect:
+  metric: procs.cpu
+  agg: last
+  gte: 300
+  for: 10m
+action: [notify]
+message: "The agent's processes have used over {threshold} CPU for {for}"

@@ -1,0 +1,13 @@
+id: outside-writes
+title: Writes outside the project
+description: >
+  Many files changed in protected folders outside every active agent's
+  project folder. Only a notification by default, because you may be
+  working in those folders yourself.
+detect:
+  metric: fs.outside_write
+  agg: count
+  window: 60s
+  gte: 300
+action: [notify]
+message: "{value} files changed outside the agent's project in {window}"

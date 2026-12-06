@@ -1,0 +1,22 @@
+id: window-flood
+title: Window flood
+description: >
+  An app gains a lot of windows in a short time while an agent is running,
+  even if agent-fuse did not see which process asked for them.
+detect:
+  # Apps are matched by bundle id (stable in every language).
+  metric: windows.count
+  agg: rise
+  window: 30s
+  gte: 25
+  exclude_app:
+    - Window Server
+    - com.apple.dock
+    - com.apple.controlcenter
+    - com.apple.notificationcenterui
+    - com.apple.Spotlight
+    - com.apple.screencaptureui
+    - com.apple.loginwindow
+    - com.apple.TextInputUI.xpc.CursorUIViewService
+action: [pause, notify]
+message: "{app} opened {value} windows in {window} while an agent was running"

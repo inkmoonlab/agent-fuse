@@ -1,0 +1,30 @@
+{
+  "name": "15 GB written in 40 seconds",
+  "timeline": [
+    {
+      "t": "0s",
+      "gauge": {
+        "metric": "disk.free",
+        "value": "100GB"
+      }
+    },
+    {
+      "t": "20s",
+      "gauge": {
+        "metric": "disk.free",
+        "value": "92GB"
+      }
+    },
+    {
+      "t": "40s",
+      "gauge": {
+        "metric": "disk.free",
+        "value": "85GB"
+      }
+    }
+  ],
+  "expect": {
+    "trip": true,
+    "by": "40s"
+  }
+}

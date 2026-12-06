@@ -1,0 +1,78 @@
+{
+  "name": "400 processes spread over a minute",
+  "timeline": [
+    {
+      "t": "0s",
+      "event": {
+        "metric": "procs.spawned",
+        "n": 40
+      }
+    },
+    {
+      "t": "6s",
+      "event": {
+        "metric": "procs.spawned",
+        "n": 40
+      }
+    },
+    {
+      "t": "12s",
+      "event": {
+        "metric": "procs.spawned",
+        "n": 40
+      }
+    },
+    {
+      "t": "18s",
+      "event": {
+        "metric": "procs.spawned",
+        "n": 40
+      }
+    },
+    {
+      "t": "24s",
+      "event": {
+        "metric": "procs.spawned",
+        "n": 40
+      }
+    },
+    {
+      "t": "30s",
+      "event": {
+        "metric": "procs.spawned",
+        "n": 40
+      }
+    },
+    {
+      "t": "36s",
+      "event": {
+        "metric": "procs.spawned",
+        "n": 40
+      }
+    },
+    {
+      "t": "42s",
+      "event": {
+        "metric": "procs.spawned",
+        "n": 40
+      }
+    },
+    {
+      "t": "48s",
+      "event": {
+        "metric": "procs.spawned",
+        "n": 40
+      }
+    },
+    {
+      "t": "54s",
+      "event": {
+        "metric": "procs.spawned",
+        "n": 40
+      }
+    }
+  ],
+  "expect": {
+    "trip": false
+  }
+}

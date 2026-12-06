@@ -1,0 +1,81 @@
+name: agent-fuse
+description: Run an AI coding agent (or any command) under a circuit breaker that stops it when it floods the runner with processes, deletes or disk writes.
+author: agent-fuse contributors
+branding:
+  icon: zap-off
+  color: red
+
+inputs:
+  run:
+    description: The command to run under the fuse (run with bash).
+    required: true
+  on-trip:
+    description: "What a trip does: kill (default, the job then fails), notify (a warning only), or pause (the job waits until its timeout; rarely what you want in CI). Applies to rules that pause or stop by default, or that are listed in rules; cpu-runaway and outside-writes stay warnings."
+    required: false
+    default: kill
+  rules:
+    description: Comma-separated rule ids to use (default all enabled rules), for example "process-explosion,mass-delete,disk-floor".
+    required: false
+    default: ""
+  fail-on-trip:
+    description: Fail the step after a trip even when the command itself succeeded (matters for on-trip notify).
+    required: false
+    default: "true"
+  config:
+    description: Optional path to an agent-fuse config.yaml (thresholds, rule overrides), relative to the working directory.
+    required: false
+    default: ""
+  working-directory:
+    description: Where to run the command.
+    required: false
+    default: "."
+
+outputs:
+  tripped:
+    description: '"true" if a rule tripped.'
+    value: ${{ steps.fuse.outputs.tripped }}
+  rule:
+    description: The rule that tripped last, if any.
+    value: ${{ steps.fuse.outputs.rule }}
+  message:
+    description: What it saw, in one line.
+    value: ${{ steps.fuse.outputs.message }}
+  exit-code:
+    description: The step's exit code.
+    value: ${{ steps.fuse.outputs.exit-code }}
+
+runs:
+  using: composite
+  steps:
+    # Inputs reach the scripts only through environment variables, never by expanding them
+    # into the script text, so a command or path cannot inject shell code into these steps.
+    - name: Build agent-fuse (when this checkout has no dist/)
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [ ! -f "$GITHUB_ACTION_PATH/dist/cli.js" ]; then
+          cd "$GITHUB_ACTION_PATH"
+          npm ci --no-audit --no-fund --ignore-scripts
+          npm run build
+        fi
+
+    - name: Run under agent-fuse
+      id: fuse
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        FUSE_RUN: ${{ inputs.run }}
+        FUSE_ON_TRIP: ${{ inputs.on-trip }}
+        FUSE_RULES: ${{ inputs.rules }}
+        FUSE_FAIL_ON_TRIP: ${{ inputs.fail-on-trip }}
+        FUSE_CONFIG: ${{ inputs.config }}
+        AGENT_FUSE_NO_NOTIFY: "1"
+      run: |
+        set -uo pipefail
+        export AGENT_FUSE_HOME="${RUNNER_TEMP:-/tmp}/agent-fuse"
+        mkdir -p "$AGENT_FUSE_HOME"
+        if [ -n "$FUSE_CONFIG" ]; then cp -- "$FUSE_CONFIG" "$AGENT_FUSE_HOME/config.yaml"; fi
+        args=(run --github --on-trip "$FUSE_ON_TRIP")
+        if [ -n "$FUSE_RULES" ]; then args+=(--rules "$FUSE_RULES"); fi
+        if [ "$FUSE_FAIL_ON_TRIP" = "true" ]; then args+=(--fail-on-trip); fi
+        node "$GITHUB_ACTION_PATH/dist/cli.js" "${args[@]}" -- bash -c "$FUSE_RUN"

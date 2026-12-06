@@ -1,0 +1,10 @@
+id: disk-drain
+title: Disk filling fast
+description: Free disk space dropped very fast while an agent was running.
+detect:
+  metric: disk.free
+  agg: fall
+  window: 60s
+  gte: 10GB
+action: [pause, notify]
+message: "Free disk space dropped by {value} in {window}"

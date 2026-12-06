@@ -1,0 +1,49 @@
+name: Bug report
+description: agent-fuse crashed, did something wrong, or a command does not work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. If your agent was paused when it should not have been (or was not
+        paused when it should have been), use **Rule tripped wrongly / did not trip** instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: agent-fuse version
+      description: Output of `agent-fuse --version`.
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and version
+      placeholder: macOS 15.3 (Apple silicon)
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options: [Claude Code, Codex, agent-fuse run, library (guard), GitHub Action, other]
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: agent-fuse doctor
+      description: Output of `agent-fuse doctor`. Read it first and remove anything private.
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: Recent log
+      description: Output of `agent-fuse log`, if it matters here. Read it first.
+      render: text

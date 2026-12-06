@@ -1,0 +1,9 @@
+id: process-explosion
+title: Process explosion
+description: The agent has an unusually large number of live child processes.
+detect:
+  metric: procs.descendants
+  agg: last
+  gte: 256
+action: [pause, notify]
+message: "The agent has {value} live child processes (limit {threshold})"

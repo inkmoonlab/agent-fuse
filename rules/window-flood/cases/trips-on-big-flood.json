@@ -1,0 +1,36 @@
+{
+  "name": "Finder gains 28 windows in 20 seconds",
+  "timeline": [
+    {
+      "t": "0s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 2
+      }
+    },
+    {
+      "t": "10s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 14
+      }
+    },
+    {
+      "t": "20s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 30
+      }
+    }
+  ],
+  "expect": {
+    "trip": true,
+    "by": "20s",
+    "sessions": [
+      "s1"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "A parallel build with 100 processes",
+  "timeline": [
+    {
+      "t": "0s",
+      "gauge": {
+        "metric": "procs.descendants",
+        "value": 100
+      }
+    },
+    {
+      "t": "5s",
+      "gauge": {
+        "metric": "procs.descendants",
+        "value": 120
+      }
+    }
+  ],
+  "expect": {
+    "trip": false
+  }
+}

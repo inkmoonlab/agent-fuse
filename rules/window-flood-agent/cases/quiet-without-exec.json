@@ -1,0 +1,39 @@
+{
+  "name": "Same flood but no open/osascript under the agent",
+  "timeline": [
+    {
+      "t": "0s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 1
+      }
+    },
+    {
+      "t": "2s",
+      "event": {
+        "metric": "procs.exec",
+        "label": "node"
+      }
+    },
+    {
+      "t": "5s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 5
+      }
+    },
+    {
+      "t": "10s",
+      "gauge": {
+        "metric": "windows.count",
+        "scope": "com.apple.finder",
+        "value": 12
+      }
+    }
+  ],
+  "expect": {
+    "trip": false
+  }
+}

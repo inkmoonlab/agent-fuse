@@ -1,0 +1,63 @@
+{
+  "name": "agent-fuse",
+  "version": "0.1.0",
+  "description": "A circuit breaker for local AI coding agents. Pauses Claude Code, Codex and friends when they flood your machine with windows, processes, deletes or disk writes.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/inkmoonlab/agent-fuse.git"
+  },
+  "homepage": "https://github.com/inkmoonlab/agent-fuse#readme",
+  "bugs": {
+    "url": "https://github.com/inkmoonlab/agent-fuse/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "agent-fuse": "bin/agent-fuse.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "rules",
+    "native/darwin/.build/fuse-probe",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/fix-dts.mjs dist",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "build:probe": "sh native/darwin/build.sh",
+    "prepack": "npm run build && sh native/darwin/build.sh && node scripts/check-package.mjs"
+  },
+  "keywords": [
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "grok-build",
+    "circuit-breaker",
+    "watchdog",
+    "safety",
+    "macos"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2"
+  }
+}

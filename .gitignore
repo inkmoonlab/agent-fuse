@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.local/
+native/darwin/.build/
+npm/*/bin/
+*.log
+.DS_Store

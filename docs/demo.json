@@ -1,0 +1,31 @@
+{
+  "note": "Recorded by scripts/demo/record.mjs with process-explosion lowered to 20.",
+  "prompt": "~/thumbs $ ",
+  "agent": {
+    "command": "agent-fuse run -- ./runaway.sh",
+    "output": [
+      {
+        "t": 3901,
+        "text": "generating thumbnails...\n"
+      },
+      {
+        "t": 5019,
+        "text": "\n\u001b[1;31magent-fuse:\u001b[0m paused — The agent has 30 live child processes (limit 20) [rule process-explosion]\n"
+      },
+      {
+        "t": 5020,
+        "text": "\n\u001b[1;31magent-fuse:\u001b[0m resume: agent-fuse resume run-50482   ·   stop: agent-fuse kill run-50482   ·   or press Ctrl-C here to stop it\n"
+      }
+    ]
+  },
+  "you": [
+    {
+      "command": "agent-fuse status",
+      "output": "daemon: not running (hooks start it when an agent works)\n  run-50482  [run pid 50482]  ~/thumbs\n      \u001b[31mPAUSED\u001b[0m — The agent has 30 live child processes (limit 20) (process-explosion, 1s ago); last seen 2s ago\npaused processes: 31\n  50482  bash  (run-50482, process-explosion)\n  50530  sleep  (run-50482, process-explosion)\n  50532  sleep  (run-50482, process-explosion)\n  50529  sleep  (run-50482, process-explosion)\n  50528  sleep  (run-50482, process-explosion)\n  50527  sleep  (run-50482, process-explosion)\n  50526  sleep  (run-50482, process-explosion)\n  50525  sleep  (run-50482, process-explosion)\n  … and 23 more (agent-fuse status --json lists all)\nresume with: agent-fuse resume   ·   stop with: agent-fuse kill <session>\n"
+    },
+    {
+      "command": "agent-fuse kill run-50482",
+      "output": "Stopped 31 process(es) in run-50482.\n"
+    }
+  ]
+}

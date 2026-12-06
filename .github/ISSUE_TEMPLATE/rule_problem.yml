@@ -1,0 +1,40 @@
+name: Rule tripped wrongly / did not trip
+description: agent-fuse paused normal work, or let real damage through.
+labels: [rules]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong
+      options:
+        - It paused or warned about normal work (false trip)
+        - It did not trip on something harmful (missed trip)
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule
+      description: The rule id, for example `mass-delete` (shown in the notification and `agent-fuse status`).
+  - type: textarea
+    id: situation
+    attributes:
+      label: What the agent was doing
+      description: The real situation. For a false trip, why it was legitimate; for a missed trip, what the damage was.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Incident report
+      description: |
+        For a false trip, paste `agent-fuse report` (home paths become `~` and secrets are
+        masked, but read it before posting).
+      render: markdown
+  - type: input
+    id: version
+    attributes:
+      label: agent-fuse version and OS
+      placeholder: 0.1.0 on macOS 15.3
+    validations:
+      required: true

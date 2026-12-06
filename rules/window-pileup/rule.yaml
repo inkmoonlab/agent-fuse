@@ -1,0 +1,23 @@
+id: window-pileup
+title: Window pile-up
+description: >
+  An app keeps gaining windows over several minutes while an agent is running.
+  Catches slow floods (a script that opens one folder every few seconds) that
+  stay under the fast window-flood rules.
+detect:
+  # Apps are matched by bundle id (stable in every language).
+  metric: windows.count
+  agg: rise
+  window: 10m
+  gte: 60
+  exclude_app:
+    - Window Server
+    - com.apple.dock
+    - com.apple.controlcenter
+    - com.apple.notificationcenterui
+    - com.apple.Spotlight
+    - com.apple.screencaptureui
+    - com.apple.loginwindow
+    - com.apple.TextInputUI.xpc.CursorUIViewService
+action: [pause, notify]
+message: "{app} has opened {value} windows in the last {window}"
